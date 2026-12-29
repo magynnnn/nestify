@@ -6,12 +6,14 @@
   <title>Nestify Draw</title>
   <meta name="theme-color" content="#283029">
   <link rel="icon" type="image/png" href="icon-256.png">
+  <script src="../quieto.js"></script>
+  <script src="sem-placa.js"></script>
   <link rel="modulepreload" href="./tracedraw.js">
   <meta name="description" content="Editor de vetores e imagens do Nestify, neste computador.">
   <style>
     /* Hallmark · v2.0.0 · theme: Nestify (by request, identidade aprovada) · genre: modern-minimal · scope: app */
     /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, as telas dividem a mesma identidade do Nestify; selos numerados, chapéus e pontos sairam */
-    :root { --draw-bg: #283029; --draw-paper: #fdfdfb; --draw-alert: #a1260d; --draw-shade: rgba(0, 0, 0, 0.18); --draw-font: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    :root { --draw-bg: #283029; --draw-paper: #fdfdfb; --draw-alert: #a1260d; --draw-lime: #cdf407; --draw-ink: #10130f; --draw-soft: #b9c1b0; --draw-shade: rgba(0, 0, 0, 0.18); --draw-font: system-ui, -apple-system, "Segoe UI", sans-serif; }
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow-x: clip; overflow-y: clip; background: var(--draw-bg); }
     html, body, canvas#tracedraw {
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -28,15 +30,29 @@
       font: 13px/1.45 var(--draw-font);
       box-shadow: 0 6px 24px var(--draw-shade); user-select: text;
     }
+    /* O próprio editor retira #loading quando a tela dele está montada. Dentro do site, quem mostra o andamento é a página. */
+    #loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: var(--draw-ink); color: var(--draw-paper); font: 15px/1.5 var(--draw-font); }
+    #loading strong { font-size: 24px; } #loading p { margin: 0; max-width: 34em; color: var(--draw-soft); }
+    #loading i { width: 240px; max-width: 70vw; height: 4px; margin-top: 8px; border-radius: 2px; overflow: hidden; background: var(--draw-bg); }
+    #loading b { display: block; height: 100%; background: var(--draw-lime); transform: scaleX(var(--parte, 0)); transform-origin: 0 50%; }
+    .no-site #loading { visibility: hidden; }
   </style>
 </head>
 <body data-wasm-size="74016448">
   <canvas id="tracedraw" tabindex="0" aria-label="Área de desenho do Nestify Draw"></canvas>
+  <div id="loading" role="status"><strong>Nestify Draw</strong><p id="loading-status">Carregando o editor…</p><i aria-hidden="true"><b></b></i><p id="loading-error" hidden></p></div>
   <p id="load-error" role="alert" hidden></p>
   <script type="module">
     import init from "./tracedraw.js";
 
     window.tracedrawLaunched = [];
+    const FORA = window.parent !== window; document.body.classList.toggle("no-site", FORA);
+    const avisa = m => FORA && window.parent.postMessage(m, location.origin), dorme = ms => new Promise(r => setTimeout(r, ms));
+
+    // A placa de vídeo falhou ou caiu: recomeça uma vez, agora pintando pelo processador.
+    const endereco = new URL(location.href), semPlaca = endereco.searchParams.has("sem-placa");
+    const tentaSemPlaca = () => { if (semPlaca || window.nestifySemPlaca) return false; avisa({ tipo: "nestify:draw-recomeca" }); endereco.searchParams.set("sem-placa", "1"); location.replace(endereco); return true; };
+    document.getElementById("tracedraw").addEventListener("webglcontextlost", tentaSemPlaca);
 
     // Na página: abre com um desenho de exemplo e sem o cartão de agradecimentos da primeira vez.
     try { if (!localStorage.getItem("tracedraw.settings")) localStorage.setItem("tracedraw.settings", JSON.stringify({ thanks_card_seen: true })); } catch { /* sem memória no navegador, abre no padrão */ }
@@ -55,27 +71,45 @@
         transform(parte, fila) {
           lido += parte.byteLength; fila.enqueue(parte);
           const p = total ? Math.min(99, Math.floor(lido / total * 100)) : 0;
-          if (p !== dito) { dito = p; window.parent.postMessage({ tipo: "nestify:draw-carga", parte: p }, location.origin); }
+          if (p !== dito) { dito = p; avisa({ tipo: "nestify:draw-carga", parte: p }); document.getElementById("loading")?.style.setProperty("--parte", p / 100); }
         }
       });
       const corpo = res.body.pipeThrough(conta).pipeThrough(new DecompressionStream("gzip"));
       return new Response(corpo, { headers: { "Content-Type": "application/wasm" } });
     }
 
+    // Pronto de verdade: o editor tirou #loading da página, ajustou a tela e pintou alguns quadros.
+    async function montou() {
+      const tela = document.getElementById("tracedraw");
+      for (let i = 0; i < 1200; i++) {
+        const erro = document.getElementById("loading-error");
+        if (erro && !erro.hidden) throw new Error(erro.textContent);
+        if (!document.getElementById("loading") && tela.width > 300) return;
+        await dorme(50); if (document.hidden) i--;
+      }
+      throw new Error("o editor demorou demais para montar a tela");
+    }
+
     async function start() {
       const box = document.getElementById("load-error");
       try {
         const arte = exemplo().catch(() => null), quadros = async n => { while (n--) await new Promise(requestAnimationFrame); };
-        await init({ module_or_path: await baixa() });
+        const editor = await WebAssembly.compileStreaming(await baixa());
+        if (FORA) { try { await window.parent.nestifyVez?.(window); } catch { /* aberto por outra página */ } }
+        avisa({ tipo: "nestify:draw-monta" });
+        await init({ module_or_path: editor });
+        await montou();
         // O exemplo entra com a tela já montada, para o zoom inicial encaixar o desenho.
         await quadros(6);
         const bytes = await arte;
         if (bytes) { window.tracedrawLaunched.push({ name: "Aurora.tdraw", bytes }); window.dispatchEvent(new Event("tracedraw-launched")); await quadros(4); }
-        window.parent.postMessage("nestify:draw-ready", "*");
+        avisa("nestify:draw-ready");
       } catch (e) {
-        box.textContent = "Não foi possível abrir o editor: " + e;
+        console.error("Nestify Draw:", e);
+        if (tentaSemPlaca()) return;
+        box.textContent = "O editor não abriu. Recarregue a página para tentar de novo. Detalhe: " + (e?.message || e);
         box.hidden = false;
-        window.parent.postMessage("nestify:draw-error", "*");
+        avisa("nestify:draw-error");
       }
     }
 

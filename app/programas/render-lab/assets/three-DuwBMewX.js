@@ -1,4 +1,4 @@
-/**
+import{comOuSemPlaca}from"../../sem-placa-3d.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -4539,4 +4539,4 @@ void main() {
 					float bloomAlpha = max( bloom.r, max( bloom.g, bloom.b ) );
 					gl_FragColor = vec4( bloom, bloomAlpha );
 
-				}`})}}cs.BlurDirectionX=new it(1,0);cs.BlurDirectionY=new it(0,1);export{e_ as $,es as A,ni as B,Mn as C,_n as D,xo as E,Bn as F,vo as G,Be as H,lo as I,k0 as J,kt as K,n_ as L,se as M,ye as N,cn as O,Un as P,zn as Q,G0 as R,pc as S,Ze as T,hn as U,D as V,we as W,Ri as X,Mr as Y,Il as Z,H0 as _,tn as a,fu as a0,ra as a1,Ai as a2,ce as a3,Gu as a4,Fc as a5,yl as a6,bn as a7,Mc as a8,t_ as a9,oh as aA,so as aB,a_ as aC,yu as aD,zl as aE,c_ as aF,l_ as aG,o_ as aH,Zn as aI,cs as aJ,j0 as aK,Oc as aL,wi as aM,Bi as aN,Bc as aO,To as aP,wc as aQ,i_ as aR,Vc as aS,s_ as aa,r_ as ab,ff as ac,bc as ad,bo as ae,Z0 as af,Ja as ag,Y0 as ah,Au as ai,q0 as aj,qe as ak,Kn as al,J0 as am,Q0 as an,$0 as ao,gs as ap,pr as aq,_f as ar,dr as as,K0 as at,X0 as au,hs as av,Xc as aw,$n as ax,vf as ay,Js as az,it as b,Oe as c,fr as d,yo as e,Ke as f,ke as g,ns as h,dc as i,je as j,po as k,fo as l,uo as m,Qn as n,ur as o,Re as p,Xt as q,fe as r,So as s,Se as t,ve as u,Le as v,_r as w,Ye as x,W0 as y,Ie as z};
+				}`})}}cs.BlurDirectionX=new it(1,0);cs.BlurDirectionY=new it(0,1);const Desenhista=comOuSemPlaca(s_);export{e_ as $,es as A,ni as B,Mn as C,_n as D,xo as E,Bn as F,vo as G,Be as H,lo as I,k0 as J,kt as K,n_ as L,se as M,ye as N,cn as O,Un as P,zn as Q,G0 as R,pc as S,Ze as T,hn as U,D as V,we as W,Ri as X,Mr as Y,Il as Z,H0 as _,tn as a,fu as a0,ra as a1,Ai as a2,ce as a3,Gu as a4,Fc as a5,yl as a6,bn as a7,Mc as a8,t_ as a9,oh as aA,so as aB,a_ as aC,yu as aD,zl as aE,c_ as aF,l_ as aG,o_ as aH,Zn as aI,cs as aJ,j0 as aK,Oc as aL,wi as aM,Bi as aN,Bc as aO,To as aP,wc as aQ,i_ as aR,Vc as aS,Desenhista as aa,r_ as ab,ff as ac,bc as ad,bo as ae,Z0 as af,Ja as ag,Y0 as ah,Au as ai,q0 as aj,qe as ak,Kn as al,J0 as am,Q0 as an,$0 as ao,gs as ap,pr as aq,_f as ar,dr as as,K0 as at,X0 as au,hs as av,Xc as aw,$n as ax,vf as ay,Js as az,it as b,Oe as c,fr as d,yo as e,Ke as f,ke as g,ns as h,dc as i,je as j,po as k,fo as l,uo as m,Qn as n,ur as o,Re as p,Xt as q,fe as r,So as s,Se as t,ve as u,Le as v,_r as w,Ye as x,W0 as y,Ie as z};
