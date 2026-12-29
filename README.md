@@ -5,6 +5,10 @@
 <p align="center">Desenho, projeto 3D e corte CNC em um só launcher.<br>Grátis, leve e sem anúncios.</p>
 
 <p align="center">
+  <a href="https://nestify-launcher.pages.dev/"><img src="prints/botao-pagina-oficial.svg" alt="Abrir a página oficial" width="300"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/magynnnn/nestify/releases/latest/download/Nestify-Launcher-Setup-1.0.0-x64.exe"><b>Baixar grátis para Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://livepix.gg/magyn">Apoiar com um Pix</a>
