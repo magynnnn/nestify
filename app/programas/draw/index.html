@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nestify Draw</title>
+  <meta name="theme-color" content="#283029">
+  <link rel="icon" type="image/png" href="icon-256.png">
+  <link rel="modulepreload" href="./tracedraw.js">
+  <meta name="description" content="Editor de vetores e imagens do Nestify, neste computador.">
+  <style>
+    /* Hallmark · v2.0.0 · theme: Nestify (by request, identidade aprovada) · genre: modern-minimal · scope: app */
+    /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, as telas dividem a mesma identidade do Nestify; selos numerados, chapéus e pontos sairam */
+    :root { --draw-bg: #283029; --draw-paper: #fdfdfb; --draw-alert: #a1260d; --draw-shade: rgba(0, 0, 0, 0.18); --draw-font: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow-x: clip; overflow-y: clip; background: var(--draw-bg); }
+    html, body, canvas#tracedraw {
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    canvas#tracedraw {
+      position: absolute; outline: none; touch-action: none;
+      top: env(safe-area-inset-top, 0px); left: env(safe-area-inset-left, 0px);
+      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    #load-error {
+      position: absolute; inset: auto 24px 24px 24px; margin: 0 auto; max-width: 720px;
+      padding: 12px 16px; border-radius: 6px; background: var(--draw-paper); color: var(--draw-alert);
+      font: 13px/1.45 var(--draw-font);
+      box-shadow: 0 6px 24px var(--draw-shade); user-select: text;
+    }
+  </style>
+</head>
+<body data-wasm-size="74016448">
+  <canvas id="tracedraw" tabindex="0" aria-label="Área de desenho do Nestify Draw"></canvas>
+  <p id="load-error" role="alert" hidden></p>
+  <script type="module">
+    import init from "./tracedraw.js";
+
+    window.tracedrawLaunched = [];
+
+    // Na página: abre com um desenho de exemplo e sem o cartão de agradecimentos da primeira vez.
+    try { if (!localStorage.getItem("tracedraw.settings")) localStorage.setItem("tracedraw.settings", JSON.stringify({ thanks_card_seen: true })); } catch { /* sem memória no navegador, abre no padrão */ }
+    async function exemplo() {
+      const res = await fetch(new URL("exemplo/Aurora.tdraw", import.meta.url));
+      return res.ok ? new Uint8Array(await res.arrayBuffer()) : null;
+    }
+
+    // O editor viaja comprimido (cerca de 19 MB) e abre aqui; a página de fora mostra o andamento.
+    async function baixa() {
+      const res = await fetch(new URL("tracedraw_bg.wasm.bin", import.meta.url));
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const total = Number(res.headers.get("content-length")) || 0;
+      let lido = 0, dito = -1;
+      const conta = new TransformStream({
+        transform(parte, fila) {
+          lido += parte.byteLength; fila.enqueue(parte);
+          const p = total ? Math.min(99, Math.floor(lido / total * 100)) : 0;
+          if (p !== dito) { dito = p; window.parent.postMessage({ tipo: "nestify:draw-carga", parte: p }, location.origin); }
+        }
+      });
+      const corpo = res.body.pipeThrough(conta).pipeThrough(new DecompressionStream("gzip"));
+      return new Response(corpo, { headers: { "Content-Type": "application/wasm" } });
+    }
+
+    async function start() {
+      const box = document.getElementById("load-error");
+      try {
+        const arte = exemplo().catch(() => null), quadros = async n => { while (n--) await new Promise(requestAnimationFrame); };
+        await init({ module_or_path: await baixa() });
+        // O exemplo entra com a tela já montada, para o zoom inicial encaixar o desenho.
+        await quadros(6);
+        const bytes = await arte;
+        if (bytes) { window.tracedrawLaunched.push({ name: "Aurora.tdraw", bytes }); window.dispatchEvent(new Event("tracedraw-launched")); await quadros(4); }
+        window.parent.postMessage("nestify:draw-ready", "*");
+      } catch (e) {
+        box.textContent = "Não foi possível abrir o editor: " + e;
+        box.hidden = false;
+        window.parent.postMessage("nestify:draw-error", "*");
+      }
+    }
+
+    start();
+  </script>
+</body>
+</html>

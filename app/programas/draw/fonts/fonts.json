@@ -1,0 +1,30 @@
+{
+    "Carlito":  [
+                    "Carlito-Regular.ttf",
+                    "Carlito-Bold.ttf",
+                    "Carlito-Italic.ttf",
+                    "Carlito-BoldItalic.ttf"
+                ],
+    "Caladea":  [
+                    "Caladea-Regular.ttf",
+                    "Caladea-Bold.ttf",
+                    "Caladea-Italic.ttf",
+                    "Caladea-BoldItalic.ttf"
+                ],
+    "Gelasio":  [
+                    "Gelasio-VF.ttf",
+                    "Gelasio-Italic-VF.ttf"
+                ],
+    "Inter":  [
+                  "Inter-VF.ttf",
+                  "Inter-Italic-VF.ttf"
+              ],
+    "Noto Sans":  [
+                      "NotoSans-VF.ttf",
+                      "NotoSans-Italic-VF.ttf"
+                  ],
+    "Roboto":  [
+                   "Roboto-VF.ttf",
+                   "Roboto-Italic-VF.ttf"
+               ]
+}
