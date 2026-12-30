@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/magynnnn/nestify/releases/latest/download/Nestify-Launcher-Setup-1.0.0-x64.exe"><b>Baixar grátis para Windows</b></a>
+  <a href="https://github.com/magynnnn/nestify/releases/download/1.0.1/Nestify-Launcher-Setup-1.0.1-x64.exe"><b>Baixar grátis para Windows</b></a>
   &nbsp;·&nbsp;
   <a href="https://livepix.gg/magyn">Apoiar com um Pix</a>
 </p>
@@ -108,7 +108,7 @@ Assista ao corte antes de ligar a máquina. A prévia mostra a altura do spindle
 
 ## Instalação
 
-1. [Baixe o instalador](https://github.com/magynnnn/nestify/releases/latest/download/Nestify-Launcher-Setup-1.0.0-x64.exe). O arquivo tem cerca de 950 MB.
+1. [Baixe o instalador](https://github.com/magynnnn/nestify/releases/download/1.0.1/Nestify-Launcher-Setup-1.0.1-x64.exe). O arquivo tem cerca de 950 MB.
 2. Abra o arquivo e siga as etapas.
 3. Abra o Nestify Launcher e escolha o programa.
 
