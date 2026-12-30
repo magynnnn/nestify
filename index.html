@@ -358,8 +358,8 @@ footer .marca{color:var(--texto)}
 // Preencha aqui. Sem o repositório, os botões aparecem tracejados e com o aviso de em breve.
 const PREENCHER = {
   repositorio: 'magynnnn/nestify',  // dono/nome no GitHub
-  instalador: 'Nestify-Launcher-Setup-1.0.0-x64.exe',  // nome exato do arquivo anexado à versão (Release)
-  versao: 'Nestify Launcher 1.0.0 para Windows de 64 bits, 950 MB',
+  instalador: 'Nestify-Launcher-Setup-1.0.1-x64.exe',  // nome exato do arquivo anexado à versão (Release)
+  versao: 'Nestify Launcher 1.0.1 para Windows de 64 bits, 950 MB',
   sistema: 'Windows de 64 bits',
   contato: '@magynifico no Instagram', contatoLink: 'https://www.instagram.com/magynifico'
 };
@@ -371,7 +371,7 @@ const br = (n, d = 1) => n.toFixed(d).replace('.', ',');
 {
   $('versao').textContent = PREENCHER.versao;
   const base = PREENCHER.repositorio && 'https://github.com/' + PREENCHER.repositorio;
-  for (const [t, u, k] of [['Baixar grátis', base && base + '/releases/latest/download/' + encodeURIComponent(PREENCHER.instalador), 'botao'], ['Ver no GitHub', base, 'botao vazado']]) { const b = document.createElement(u ? 'a' : 'span'); b.className = k + (u ? '' : ' falta'); if (u) b.href = u; b.textContent = t; $('botao').append(b); if (u && k === 'botao') b.addEventListener('click', () => { $('baixou').hidden = false; setTimeout(() => $('apoio').scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'center' }), 900); }); }
+  for (const [t, u, k] of [['Baixar grátis', base && base + '/releases/download/1.0.1/' + encodeURIComponent(PREENCHER.instalador), 'botao'], ['Ver no GitHub', base, 'botao vazado']]) { const b = document.createElement(u ? 'a' : 'span'); b.className = k + (u ? '' : ' falta'); if (u) b.href = u; b.textContent = t; $('botao').append(b); if (u && k === 'botao') b.addEventListener('click', () => { $('baixou').hidden = false; setTimeout(() => $('apoio').scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'center' }), 900); }); }
   if (!base) { const n = document.createElement('p'); n.className = 'aviso'; n.textContent = 'Download disponível em breve.'; $('botao').after(n); }
   for (const [k, n, v] of [['sistema', 'Requisitos', 'requisitos do sistema'], ['contato', 'Contato', 'contato']]) { const d = document.createElement('div'), t = document.createElement('dt'), e = document.createElement('dd'); t.textContent = n; const alvoTx = PREENCHER[k + 'Link'] ? e.appendChild(Object.assign(document.createElement('a'), { href: PREENCHER[k + 'Link'] })) : e; alvoTx.textContent = PREENCHER[k] || 'Preencher: ' + v; if (!PREENCHER[k]) e.className = 'falta'; d.append(t, e); $('dados').append(d); }
 }
